@@ -111,15 +111,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   70%, 100% { box-shadow: 0 0 0 8px rgba(47, 191, 113, 0); }
 }
 
-/* ---------- Header ---------- */
+/* ---------- Header (White) ---------- */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(11, 31, 58, 0.92);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  color: var(--white);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
 }
 .header-inner {
   height: 68px;
@@ -132,7 +132,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .brand-logo-wrap {
   width: 74px;
   height: 44px;
-  background: var(--white);
+  background: transparent;
   border-radius: 10px;
   overflow: hidden;
   flex-shrink: 0;
@@ -143,6 +143,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   font-weight: 700;
   font-size: 1.1rem;
   letter-spacing: -0.01em;
+  color: var(--ink);
 }
 
 .main-nav {
@@ -151,20 +152,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   gap: 30px;
   font-size: 0.95rem;
   font-weight: 500;
-  color: var(--white);
 }
 .main-nav a:not(.btn) {
-  position: relative;
   padding: 6px 0;
-  color: var(--white);
-  text-decoration: none;
+  color: var(--ink-soft);
+  transition: color 0.18s ease;
 }
-.main-nav a:not(.btn)::after {
-  content: none;
-  display: none;
-}
-.main-nav a:not(.btn):hover { color: var(--white); }
-.main-nav a:not(.btn):hover::after { display: none; }
+.main-nav a:not(.btn):hover { color: var(--red); }
 
 .nav-toggle {
   display: none;
@@ -183,7 +177,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   display: block;
   width: 22px;
   height: 2px;
-  background: var(--white);
+  background: var(--ink);
   border-radius: 2px;
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
@@ -624,13 +618,13 @@ h2 {
     align-items: stretch;
     gap: 0;
     padding: 12px 28px 24px;
-    background: var(--navy-900);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 12px 24px -12px rgba(11, 31, 58, 0.14);
     display: none;
   }
   .main-nav.is-open { display: flex; }
-  .main-nav a:not(.btn) { padding: 14px 0; border-bottom: 0; text-decoration: none; }
-  .main-nav a:not(.btn)::after { display: none; }
+  .main-nav a:not(.btn) { padding: 14px 0; }
   .nav-cta { margin-top: 16px; }
 }
 
